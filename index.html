@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<!--
+  LOCAL IMAGE ASSETS EXPECTED IN ROOT FOLDER:
+  - ./rankers-logo.png (Header, Mentor Spotlight emblem, Reviews & Footer logo; falls back to .jpg/.webp/logo.png then crest badge)
+  - ./review-1.jpg to ./review-5.jpg (Google Review avatars; falls back to colored initial circles)
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1120">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'self' https://wa.me mailto:;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="RANKERS TUTORIALS, South, Gaushala Rd, P&amp;T Colony, Jagdishpuri, Muzaffarpur, Bihar 842001 — Dedicated CBSE Coaching Institute (Classes 6–10 | CBSE Maths &amp; Science | NCERT + Exemplar + CBSE Board Pattern) by Pankaj Sir. 5.0 ★ (68+ Verified Google Reviews).">
+  <title>RANKERS TUTORIALS | Dedicated CBSE Classes 6–10 Maths &amp; Science — Muzaffarpur</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- 1. STICKY TOP HEADER WITH RANKERS LOGO -->
+  <header class="site-header" id="top-header">
+    <a href="#scrolly-hero" class="brand-link" aria-label="Rankers Tutorials Home">
+      <div class="brand-logo-ring">
+        <img
+          src="./rankers-logo.png"
+          data-fallbacks="./rankers-logo.jpg"
+          alt="Rankers Tutorials Logo"
+          width="38"
+          height="38"
+          class="brand-logo-img fallback-img"
+        >
+        <span class="brand-logo-fallback" aria-hidden="true">R</span>
+      </div>
+      <div class="brand-meta">
+        <span class="brand-name">RANKERS TUTORIALS</span>
+        <span class="brand-sub">CBSE 6–10 | Maths &amp; Science</span>
+      </div>
+    </a>
+    <a href="#demo-booking" class="header-cta">Free Demo</a>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. 340VH STICKY 3D CAMERA FLY-THROUGH HERO (100% VANILLA JS) -->
+    <section id="scrolly-hero" class="scrolly-hero" aria-label="Rankers 3D Visual Learning Journey">
+      <div class="scrolly-sticky" id="scrolly-sticky">
+        <!-- Top 2px Neon Gold Scroll Progress Bar -->
+        <div class="hero-progress-track" aria-hidden="true">
+          <div id="hero-progress-bar" class="hero-progress-bar"></div>
+        </div>
+
+        <!-- Full-Viewport 3D Perspective Canvas -->
+        <canvas id="hero-3d-canvas" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1;" aria-hidden="true"></canvas>
+
+        <!-- Floating HUD Overlay (Only 1 active stage visible at a time) -->
+        <div class="hero-hud-layer">
+          <div class="hud-dots" aria-hidden="true">
+            <span class="hud-dot is-active"></span>
+            <span class="hud-dot"></span>
+            <span class="hud-dot"></span>
+            <span class="hud-dot"></span>
+          </div>
+
+          <article class="hero-hud-card is-active" data-hud-stage="0">
+            <span class="story-badge">PNT Colony, Muzaffarpur</span>
+            <h1 class="story-title">Concepts Visualized. Ranks Realized.</h1>
+            <p class="story-sub">Maths &amp; Science Coaching for Classes 6–10 by Pankaj Sir.</p>
+            <span class="story-scroll-hint">Scroll to fly inside the 3D journey ↓</span>
+          </article>
+
+          <article class="hero-hud-card" data-hud-stage="1" aria-hidden="true">
+            <span class="story-badge story-badge-cyan">Stage 2 · Foundation to Mastery</span>
+            <h2 class="story-title">Strong Basics in 6–7. Board Mastery in 8–10.</h2>
+            <p class="story-sub">Step-by-step NCERT clarity, daily numericals &amp; weekly tests.</p>
+          </article>
+
+          <article class="hero-hud-card" data-hud-stage="2" aria-hidden="true">
+            <span class="story-badge story-badge-gold">Stage 3 · Crystal Optical Focus</span>
+            <h2 class="story-title">Complex Chapters Made Crystal Clear</h2>
+            <p class="story-sub">Small batch sizes ensuring personal attention on every student.</p>
+          </article>
+
+          <article class="hero-hud-card" data-hud-stage="3" aria-hidden="true">
+            <span class="story-badge story-badge-gold">Stage 4 · Topper Constellation</span>
+            <h2 class="story-title">Turn Exam Fear into 95+ Scores.</h2>
+            <a href="#fees-demo" class="story-cta-btn">Explore Fees &amp; Free Demo ↓</a>
+          </article>
+        </div>
+
+        <!-- Floating Skip Intro Pill -->
+        <a href="#mentor-section" id="skip-intro-btn" class="skip-intro-btn">Skip Intro ↓</a>
+      </div>
+    </section>
+
+    <span id="mentor-section" class="mentor-scroll-anchor" aria-hidden="true"></span>
+    <!-- 3. MENTOR SPOTLIGHT ("MEET PANKAJ SIR" WITH RANKERS LOGO EMBLEM) -->
+    <section id="mentor-spotlight" class="section-block">
+      <div class="container">
+        <div class="mentor-card glass-card">
+          <div class="mentor-avatar-ring">
+            <img
+              src="./rankers-logo.png"
+              data-fallbacks="./rankers-logo.jpg,./rankers-logo.webp,./logo.png"
+              alt="RANKERS TUTORIALS Logo — Lead Mentor Pankaj Sir"
+              width="120"
+              height="120"
+              class="mentor-photo fallback-img"
+            >
+            <div class="mentor-monogram-fallback" aria-hidden="true">
+              <span>PS</span>
+            </div>
+          </div>
+
+          <span class="section-eyebrow">Lead Mentor</span>
+          <h2 class="mentor-name">Pankaj Sir</h2>
+          <p class="mentor-role">Maths &amp; Science Mentor — Classes 6–10</p>
+
+          <div class="pill-row">
+            <span class="info-pill">Concept-First Teaching</span>
+            <span class="info-pill">Small Personal Batches</span>
+            <span class="info-pill">Weekly Board Tests</span>
+          </div>
+
+          <p class="mentor-bio">
+            Dedicated <strong>CBSE Coaching Institute (Classes 6–10 | NCERT + Exemplar + CBSE Board Pattern)</strong> at <strong>P&amp;T Colony, Jagdishpuri, Muzaffarpur</strong>. Every chapter is taught visually from root concepts up to CBSE exam numerical mastery—with personal focus on each student's doubts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION A: AUTO-UPDATING EVERGREEN ADMISSIONS & LIVE NOTICE BOARD -->
+    <section id="admissions-notice" class="section-block section-compact">
+      <div class="container">
+        <article class="notice-board-card glass-card" aria-labelledby="notice-board-title">
+          <div class="notice-board-top">
+            <span class="notice-live-pill">
+              <span class="notice-live-dot" aria-hidden="true"></span>
+              <span id="notice-admission-status">Admissions Open Now</span>
+            </span>
+            <span id="notice-session-pill" class="notice-session-tag">Current Session</span>
+          </div>
+
+          <h2 id="notice-board-title" class="notice-board-title"><span id="notice-title-session">Current Session</span> CBSE Admissions &amp; Live Notice Board</h2>
+          <p class="notice-board-sub">Dedicated CBSE Coaching Institute · NCERT + Exemplar + CBSE Board Pattern · P&amp;T Colony, Muzaffarpur</p>
+
+          <ul class="notice-list">
+            <li class="notice-item">
+              <span class="notice-tag notice-tag-gold">ADMISSIONS</span>
+              <div class="notice-item-body">
+                <strong id="notice-admission-line">Admissions Open Now (CBSE Classes 6–10)</strong>
+                <span>Morning &amp; evening CBSE Foundation and Board batches now enrolling for Maths &amp; Science.</span>
+              </div>
+            </li>
+            <li class="notice-item">
+              <span class="notice-tag notice-tag-cyan">MAX 15 SEATS</span>
+              <div class="notice-item-body">
+                <strong>Small Batch Guarantee (Max 15 Students per Batch)</strong>
+                <span>Capped batch capacity so Pankaj Sir checks every student's copy &amp; doubts personally.</span>
+              </div>
+            </li>
+            <li class="notice-item">
+              <span class="notice-tag notice-tag-emerald">SUNDAY TEST</span>
+              <div class="notice-item-body">
+                <strong id="notice-sunday-test-line">Next Sunday CBSE Mock Test</strong>
+                <span>Weekly Sunday CBSE-pattern test series with evaluated answer sheets shared with parents.</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="notice-board-actions">
+            <a href="#demo-booking" class="primary-btn notice-demo-cta">Book Your 2-Day Free Demo Seat →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION B: WHY PARENTS & TOPPERS CHOOSE RANKERS -->
+    <section id="why-rankers" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">The Rankers Advantage</span>
+          <h2 class="section-title">Why Parents &amp; Toppers Choose Rankers</h2>
+          <p class="section-desc">Focused classroom mentoring built around clarity, personal attention, and measurable weekly progress.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card glass-card">
+            <div class="pillar-icon-wrap pillar-icon-cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18h6"/>
+                <path d="M10 22h4"/>
+                <path d="M12 2a7 7 0 00-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0012 2z"/>
+              </svg>
+            </div>
+            <div class="pillar-content">
+              <h3 class="pillar-title">Concept-First Teaching</h3>
+              <p class="pillar-desc">Visual explanations instead of rote memorization.</p>
+            </div>
+          </article>
+
+          <article class="pillar-card glass-card">
+            <div class="pillar-icon-wrap pillar-icon-gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+                <path d="M16 3.13a4 4 0 010 7.75"/>
+              </svg>
+            </div>
+            <div class="pillar-content">
+              <h3 class="pillar-title">Personal Attention</h3>
+              <p class="pillar-desc">Small batch sizes at PNT Colony so no student is ignored.</p>
+            </div>
+          </article>
+
+          <article class="pillar-card glass-card">
+            <div class="pillar-icon-wrap pillar-icon-cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+              </svg>
+            </div>
+            <div class="pillar-content">
+              <h3 class="pillar-title">Sunday Board-Pattern Tests</h3>
+              <p class="pillar-desc">Regular evaluation with answer-sheet feedback.</p>
+            </div>
+          </article>
+
+          <article class="pillar-card glass-card">
+            <div class="pillar-icon-wrap pillar-icon-gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>
+              </svg>
+            </div>
+            <div class="pillar-content">
+              <h3 class="pillar-title">100% CBSE &amp; NCERT Focus</h3>
+              <p class="pillar-desc">Complete NCERT, Exemplar &amp; CBSE PYQ coverage.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="trust-rating-bar glass-card">
+          <a
+            href="https://www.google.com/search?q=RANKERS+TUTORIALS+South+Gaushala+Rd+P%26T+Colony+Jagdishpuri+Muzaffarpur+Bihar+842001"
+            class="trust-badge-link"
+            data-google-review-badge
+            data-google-live-link
+            target="_blank"
+            rel="noopener noreferrer"
+          >5.0 ★★★★★ (68+ Verified Google Reviews)</a>
+          <a
+            href="https://www.google.com/search?q=RANKERS+TUTORIALS+South+Gaushala+Rd+P%26T+Colony+Jagdishpuri+Muzaffarpur+Bihar+842001"
+            class="live-google-link"
+            data-google-live-link
+            target="_blank"
+            rel="noopener noreferrer"
+          >Check Live Count on Google ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION C: OUR 3-STEP RESULT FORMULA (VERTICAL NEON ROADMAP) -->
+    <section id="result-formula" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Proven System</span>
+          <h2 class="section-title">Our 3-Step Result Formula</h2>
+          <p class="section-desc">How students go from exam hesitation to confident 95+ Maths &amp; Science scores.</p>
+        </div>
+
+        <ol class="roadmap-timeline">
+          <li class="roadmap-step">
+            <span class="roadmap-node roadmap-node-cyan" aria-hidden="true">01</span>
+            <div class="roadmap-card glass-card">
+              <span class="roadmap-kicker">Step 01 • Foundation</span>
+              <h3 class="roadmap-title">01. Deep Concept Foundation</h3>
+              <p class="roadmap-desc">Understanding the 'Why' behind every formula &amp; theorem with visual real-world examples before practicing shortcuts.</p>
+            </div>
+          </li>
+
+          <li class="roadmap-step">
+            <span class="roadmap-node roadmap-node-gold" aria-hidden="true">02</span>
+            <div class="roadmap-card glass-card">
+              <span class="roadmap-kicker">Step 02 • Practice</span>
+              <h3 class="roadmap-title">02. Guided Daily Numericals</h3>
+              <p class="roadmap-desc">Solving 15–20 graded problems daily in class—moving smoothly from 1-step NCERT basics to multi-step board questions.</p>
+            </div>
+          </li>
+
+          <li class="roadmap-step">
+            <span class="roadmap-node roadmap-node-cyan" aria-hidden="true">03</span>
+            <div class="roadmap-card glass-card">
+              <span class="roadmap-kicker">Step 03 • Mastery</span>
+              <h3 class="roadmap-title">03. Weekly Test &amp; Weakness Fix</h3>
+              <p class="roadmap-desc">Sunday test analysis + extra doubt classes for weak topics so mistakes are repaired immediately, not left until finals.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section id="fees-demo" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Simple &amp; Honest Pricing</span>
+          <h2 class="section-title">Transparent Fee Structure</h2>
+          <p class="section-desc">Clear monthly tuition fees with zero hidden charges.</p>
+        </div>
+
+        <div class="fee-stack">
+          <article class="fee-card glass-card">
+            <div class="fee-card-top">
+              <span class="fee-badge">Foundation Batch</span>
+              <h3 class="fee-class">Class 6 (Batch Coaching)</h3>
+            </div>
+            <div class="fee-amount">₹1,000 <span>/ month per subject</span></div>
+            <p class="fee-combo"><strong>₹2,000 / month</strong> for Both Maths + Science</p>
+          </article>
+
+          <article class="fee-card glass-card">
+            <div class="fee-card-top">
+              <span class="fee-badge fee-badge-cyan">Concept Bridge</span>
+              <h3 class="fee-class">Class 7 &amp; Class 8 (Batch Coaching)</h3>
+            </div>
+            <div class="fee-amount">₹1,500 <span>/ month per subject</span></div>
+            <p class="fee-combo"><strong>₹3,000 / month</strong> for Both Maths + Science</p>
+          </article>
+
+          <article class="fee-card glass-card fee-card-featured">
+            <div class="fee-card-top">
+              <span class="fee-badge fee-badge-gold">CBSE Board Readiness</span>
+              <h3 class="fee-class">Class 9 &amp; Class 10 (Batch Coaching)</h3>
+            </div>
+            <div class="fee-amount">₹2,000 <span>/ month per subject</span></div>
+            <p class="fee-combo"><strong>₹4,000 / month</strong> for Both Maths + Science</p>
+          </article>
+
+          <article class="fee-card glass-card">
+            <div class="fee-card-top">
+              <span class="fee-badge fee-badge-cyan">1-on-1 Attention</span>
+              <h3 class="fee-class">Personal / 1-on-1 Tuition</h3>
+            </div>
+            <div class="fee-amount fee-amount-custom">Contact for Details</div>
+            <p class="fee-combo">Customized pace, dedicated doubt sessions &amp; flexible schedule.</p>
+            <a
+              href="https://wa.me/919934234400?text=Hello%20Pankaj%20Sir%2C%20I%20want%20details%20for%20Personal%201-on-1%20Tuition%20at%20Rankers%20Tutorials."
+              class="secondary-btn fee-inquiry-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Enquire on WhatsApp →
+            </a>
+          </article>
+        </div>
+
+        <!-- Interactive Demo Class Booking Card -->
+        <div id="demo-booking" class="demo-card glass-card">
+          <div class="demo-header">
+            <span class="section-eyebrow">Try Before You Join</span>
+            <h3 class="demo-title">Book Your Free Demo Class</h3>
+            <p class="demo-sub">Select Class &amp; Subject below to view instant monthly fee &amp; send your request directly on WhatsApp.</p>
+          </div>
+
+          <form id="demo-form" class="demo-form" novalidate>
+            <div class="field-group">
+              <label for="demo-student-name" class="field-label">Student Name</label>
+              <input
+                type="text"
+                id="demo-student-name"
+                class="field-input"
+                placeholder="Enter student's full name"
+                autocomplete="name"
+                required
+              >
+              <span id="demo-name-error" class="field-error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <div class="field-grid-2">
+              <div class="field-group">
+                <label for="demo-class" class="field-label">Class</label>
+                <select id="demo-class" class="field-select">
+                  <option value="Class 6">Class 6</option>
+                  <option value="Class 7">Class 7</option>
+                  <option value="Class 8">Class 8</option>
+                  <option value="Class 9">Class 9</option>
+                  <option value="Class 10" selected>Class 10</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="demo-subject" class="field-label">Subject</label>
+                <select id="demo-subject" class="field-select">
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Science">Science</option>
+                  <option value="Both Maths & Science" selected>Both Maths &amp; Science</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Live Fee Preview Badge -->
+            <div class="live-fee-badge" aria-live="polite">
+              <div class="live-fee-left">
+                <span class="live-fee-label">Calculated Monthly Batch Fee</span>
+                <span id="demo-fee-summary" class="live-fee-meta">Class 10 • Both Maths &amp; Science</span>
+              </div>
+              <div id="demo-fee-amount" class="live-fee-price">₹4,000/mo</div>
+            </div>
+
+            <button type="submit" class="primary-btn wa-btn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M12.03 2C6.5 2 2 6.49 2 12.02c0 1.98.58 3.91 1.68 5.56L2.5 22l4.55-1.19a9.97 9.97 0 004.98 1.33h.01c5.52 0 10.02-4.49 10.02-10.02S17.55 2 12.03 2zm5.82 14.23c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.83-.12-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.14-.2-1.19-1.58-1.19-3.02 0-1.44.75-2.15 1.02-2.44.27-.29.59-.36.79-.36.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.15.2-.3.39-.25.66-.15.27.1 1.73.81 2.02.96.3.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+              </svg>
+              <span>Book Free Demo on WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- MIDDLE 3D SCROLLABLE ELEMENT: "CBSE 95+ MASTERY CORE" (200VH STICKY) -->
+    <section id="cbse-3d-stage" class="mid-3d-stage" aria-label="CBSE 95+ Mastery Core Interactive 3D Experience">
+      <div id="cbse-3d-sticky" class="mid-3d-sticky">
+        <div class="hero-progress-track mid-progress-track" aria-hidden="true">
+          <div id="cbse-3d-progress-bar" class="hero-progress-bar mid-progress-bar"></div>
+        </div>
+
+        <canvas
+          id="cbse-3d-canvas"
+          style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; pointer-events: none;"
+          aria-hidden="true"
+        ></canvas>
+
+        <div class="mid-3d-hud" style="z-index: 10; pointer-events: none;">
+          <div class="mid-3d-top-card">
+            <span class="story-badge story-badge-cyan">100% CBSE Curriculum</span>
+            <h2 class="mid-3d-title">Engineered for CBSE Board Excellence</h2>
+            <p class="mid-3d-sub">Structured NCERT mastery, Exemplar HOTS &amp; Sunday CBSE-pattern tests.</p>
+          </div>
+
+          <div class="mid-3d-bottom-bar">
+            <span id="cbse-3d-status-pill" class="mid-3d-status-pill">Scroll: NCERT + Exemplar Orbiting Core</span>
+            <a href="#study-zone" class="mid-3d-jump-btn">Explore Study Zone ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CLEAN MOBILE STUDY ZONE (QUIZ + FORMULA VAULT + CBSE 100-MARKS PREDICTOR) -->
+    <section id="study-zone" class="section-block">
+      <div class="study-zone-wrap">
+        <div class="section-header">
+          <span class="section-eyebrow">Dedicated CBSE Practice Tools</span>
+          <h2 class="section-title">Rankers Mobile Study Zone</h2>
+          <p class="section-desc">Test your NCERT speed, revise CBSE Class 9–10 formulas, simulate ray diagrams &amp; earn Topper XP.</p>
+        </div>
+
+        <!-- LIVE STUDENT XP & TOPPER RANK CARD -->
+        <article id="xp-rank-card" class="xp-card glass-card" aria-labelledby="xp-card-heading">
+          <div class="xp-card-top">
+            <div>
+              <span class="xp-eyebrow">Your Rankers Study XP Card</span>
+              <h3 id="xp-card-heading" class="xp-rank-title">
+                <span id="xp-rank-badge">Rookie Learner</span>
+              </h3>
+            </div>
+            <span id="xp-total-display" class="xp-total-pill">0 XP</span>
+          </div>
+
+          <div class="xp-bar-track" aria-hidden="true">
+            <div id="xp-progress-fill" class="xp-bar-fill"></div>
+          </div>
+
+          <div class="xp-meta-row">
+            <span id="xp-next-label" class="xp-next-label">50 XP to Concept Builder</span>
+            <span class="xp-earn-hint">+10 Quiz · +25 Copy Check · +15 Chapter</span>
+          </div>
+
+          <a
+            id="share-xp-wa-btn"
+            href="https://wa.me/?text=Practice%20CBSE%20Maths%20%26%20Science%20with%20me%20at%20Rankers%20Tutorials!"
+            class="secondary-btn xp-share-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Share My Rank Card on WhatsApp →
+          </a>
+        </article>
+
+        <!-- Segmented Mobile Tabs -->
+        <div class="study-tabs" role="tablist" aria-label="Study Zone Tools">
+          <button
+            type="button"
+            class="study-tab is-active"
+            id="tab-quiz"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-quiz"
+          >
+            Chapter-Wise Quiz
+          </button>
+          <button
+            type="button"
+            class="study-tab"
+            id="tab-formulas"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-formulas"
+          >
+            9–10 Formula Vault
+          </button>
+        </div>
+
+        <!-- TOOL A: CLASS 6-10 NON-REPEATING CHAPTER-WISE QUIZ + SCIENCE NUMERICALS -->
+        <div id="panel-quiz" class="tool-panel glass-card" role="tabpanel" aria-labelledby="tab-quiz">
+          <div class="tool-head">
+            <div>
+              <h3 class="tool-title">Chapter-Wise NCERT Quiz</h3>
+              <p class="tool-sub">Dynamic Maths &amp; Science numericals + curated NCERT concepts — never repeats.</p>
+            </div>
+            <span id="quiz-pool-badge" class="pool-pill">Unique Solved: 0</span>
+          </div>
+
+          <!-- Cascading Full-Width Mobile Dropdowns -->
+          <div id="quiz-setup" class="quiz-controls">
+            <div class="field-group">
+              <label for="quiz-class" class="field-label">1. Select Class</label>
+              <select id="quiz-class" class="field-select">
+                <option value="6">Class 6</option>
+                <option value="7">Class 7</option>
+                <option value="8">Class 8</option>
+                <option value="9">Class 9</option>
+                <option value="10" selected>Class 10</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="quiz-subject" class="field-label">2. Select Subject</label>
+              <select id="quiz-subject" class="field-select">
+                <option value="maths">Mathematics</option>
+                <option value="science">Science</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="quiz-chapter" class="field-label">3. Select Chapter (NCERT)</label>
+              <select id="quiz-chapter" class="field-select"></select>
+            </div>
+
+            <div class="field-group">
+              <label for="quiz-difficulty" class="field-label">4. Difficulty Level</label>
+              <select id="quiz-difficulty" class="field-select">
+                <option value="easy">Easy (1-Step &amp; Basics)</option>
+                <option value="medium" selected>Medium (2-Step &amp; Exemplar)</option>
+                <option value="hard">Hard (Board / HOTS Numericals)</option>
+              </select>
+            </div>
+
+            <button type="button" id="quiz-start-btn" class="primary-btn">
+              Start Quiz Session
+            </button>
+          </div>
+
+          <!-- Active Quiz Stage -->
+          <div id="quiz-active" class="quiz-active" hidden>
+            <div class="quiz-status-bar">
+              <span id="quiz-q-counter" class="quiz-counter">Question 1 of 5</span>
+              <span id="quiz-score-live" class="quiz-score-tag">Score: 0</span>
+            </div>
+
+            <div id="quiz-completion-banner" class="completion-banner" hidden>
+              Fresh unique question set ready!
+            </div>
+
+            <div class="quiz-question-card">
+              <p id="quiz-question-text" class="quiz-question-text"></p>
+              <div id="quiz-options-list" class="quiz-options-list"></div>
+            </div>
+
+            <div id="quiz-feedback-box" class="quiz-feedback-box" hidden>
+              <div id="quiz-feedback-title" class="quiz-feedback-title"></div>
+              <p id="quiz-feedback-exp" class="quiz-feedback-exp"></p>
+            </div>
+
+            <div class="quiz-action-row">
+              <button type="button" id="quiz-quit-btn" class="secondary-btn">Change Chapter</button>
+              <button type="button" id="quiz-next-btn" class="primary-btn" hidden>Next Question →</button>
+            </div>
+          </div>
+
+          <!-- Quiz / X-Ray Summary Card -->
+          <div id="quiz-summary" class="quiz-summary" hidden>
+            <span id="summary-badge" class="summary-badge">Session Complete</span>
+            <h4 id="summary-heading" class="summary-heading">Great Effort!</h4>
+            <div class="summary-stats">
+              <div class="stat-box">
+                <span id="stat-correct" class="stat-val">0/0</span>
+                <span class="stat-lbl">Correct</span>
+              </div>
+              <div class="stat-box">
+                <span id="stat-accuracy" class="stat-val">0%</span>
+                <span class="stat-lbl">Accuracy</span>
+              </div>
+              <div class="stat-box">
+                <span id="stat-streak" class="stat-val">0</span>
+                <span class="stat-lbl">Best Streak</span>
+              </div>
+            </div>
+            <p id="summary-note" class="summary-note"></p>
+            <div class="summary-actions">
+              <button type="button" id="quiz-replay-btn" class="primary-btn">Practice Next Unseen Set</button>
+              <button type="button" id="quiz-back-btn" class="secondary-btn">Choose Another Chapter</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOOL B: CLASS 9 & 10 CHAPTER-WISE FORMULA VAULT + MEMORY TRICKS -->
+        <div id="panel-formulas" class="tool-panel glass-card" role="tabpanel" aria-labelledby="tab-formulas" hidden>
+          <div class="tool-head">
+            <div>
+              <h3 class="tool-title">Class 9 &amp; 10 Formula Vault</h3>
+              <p class="tool-sub">Exact chapter formulas paired with <strong>Yaad Karne Ki Trick / Shortcut</strong>.</p>
+            </div>
+            <span class="pool-pill pool-pill-gold">Classes 9 &amp; 10 Only</span>
+          </div>
+
+          <div class="formula-controls">
+            <div class="field-grid-2">
+              <div class="field-group">
+                <label for="formula-class" class="field-label">Select Class (9 or 10)</label>
+                <select id="formula-class" class="field-select">
+                  <option value="9">Class 9</option>
+                  <option value="10" selected>Class 10</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="formula-subject" class="field-label">Select Subject</label>
+                <select id="formula-subject" class="field-select">
+                  <option value="maths">Mathematics</option>
+                  <option value="science">Science</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="formula-chapter" class="field-label">Select NCERT Chapter</label>
+              <select id="formula-chapter" class="field-select"></select>
+            </div>
+          </div>
+
+          <div id="formula-list" class="formula-list" aria-live="polite"></div>
+        </div>
+
+        <!-- TOOL C: CBSE 100-MARKS SCORE PREDICTOR (80 THEORY + 20 INTERNAL + 4 READINESS ITEMS) -->
+        <article id="cbse-score-predictor" class="tool-panel predictor-card glass-card" aria-labelledby="predictor-heading">
+          <div class="tool-head">
+            <div>
+              <span class="section-eyebrow">CBSE Board Preparation Tracker</span>
+              <h3 id="predictor-heading" class="tool-title">CBSE 100-Marks Score Predictor</h3>
+              <p class="tool-sub">Tick mastered NCERT chapters (<strong>80 Marks</strong> Theory) + <strong>Internal Assessment (+20 Marks)</strong> to calculate your predicted CBSE score.</p>
+            </div>
+            <span id="predictor-status-pill" class="pool-pill pool-pill-gold">20 / 100 Predicted</span>
+          </div>
+
+          <div class="formula-controls">
+            <div class="field-grid-2">
+              <div class="field-group">
+                <label for="predictor-class" class="field-label">Select CBSE Class</label>
+                <select id="predictor-class" class="field-select">
+                  <option value="9">CBSE Class 9</option>
+                  <option value="10" selected>CBSE Class 10</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="predictor-subject" class="field-label">Select Subject</label>
+                <select id="predictor-subject" class="field-select">
+                  <option value="maths">Mathematics</option>
+                  <option value="science">Science</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live 100-Marks Breakdown Card -->
+          <div class="predictor-score-box" aria-live="polite">
+            <div class="predictor-score-top">
+              <div>
+                <span class="predictor-score-kicker">Predicted CBSE Score</span>
+                <div class="predictor-total-display">
+                  <span id="predictor-total-score">20</span><span class="predictor-out-of"> / 100 Marks</span>
+                </div>
+              </div>
+              <span id="predictor-trajectory-badge" class="predictor-trajectory">Start Ticking Chapters</span>
+            </div>
+
+            <div class="predictor-equation">
+              <span>Theory: <strong id="predictor-theory-score">0</strong>/80</span>
+              <span class="eq-op">+</span>
+              <span>Internal: <strong id="predictor-internal-score">20</strong>/20</span>
+              <span class="eq-op">=</span>
+              <span>Total: <strong id="predictor-total-inline">20</strong>/100</span>
+            </div>
+
+            <div class="predictor-bar-track" aria-hidden="true">
+              <div id="predictor-progress-fill" class="predictor-bar-fill"></div>
+            </div>
+          </div>
+
+          <!-- Internal Assessment (+20 Marks) Toggle -->
+          <label class="predictor-internal-row" for="predictor-internal-toggle">
+            <input type="checkbox" id="predictor-internal-toggle" class="predictor-checkbox" checked>
+            <span class="predictor-internal-text">
+              <strong>Internal Assessment (+20 Marks)</strong>
+              <span>Periodic Tests, Portfolio &amp; Practical / Lab Notebook</span>
+            </span>
+            <span id="predictor-internal-chip" class="predictor-marks-chip">+20 M</span>
+          </label>
+
+          <!-- Chapter Checklist Header & Quick Actions -->
+          <div class="predictor-list-head">
+            <span id="predictor-chap-heading" class="field-label">CBSE Chapter Weightage Checklist (80 Marks Theory)</span>
+            <div class="predictor-quick-btns">
+              <button type="button" id="predictor-select-all" class="predictor-mini-btn">All (80M)</button>
+              <button type="button" id="predictor-clear-all" class="predictor-mini-btn">Reset</button>
+            </div>
+          </div>
+
+          <div id="predictor-chapters-list" class="predictor-chapters-list"></div>
+
+          <!-- 4-Item CBSE Readiness Checklist -->
+          <div class="readiness-wrap">
+            <div class="readiness-head">
+              <span class="field-label">CBSE Readiness Checklist</span>
+              <span id="readiness-count-badge" class="readiness-count-pill">0 / 4 Ready</span>
+            </div>
+            <div id="predictor-readiness-list" class="readiness-grid">
+              <label class="readiness-item">
+                <input type="checkbox" class="predictor-checkbox readiness-check" value="ncert">
+                <span>NCERT Solved</span>
+              </label>
+              <label class="readiness-item">
+                <input type="checkbox" class="predictor-checkbox readiness-check" value="exemplar">
+                <span>NCERT Exemplar</span>
+              </label>
+              <label class="readiness-item">
+                <input type="checkbox" class="predictor-checkbox readiness-check" value="pyq">
+                <span>5-Yr CBSE PYQs</span>
+              </label>
+              <label class="readiness-item">
+                <input type="checkbox" class="predictor-checkbox readiness-check" value="mock">
+                <span>Sunday Mock Tests</span>
+              </label>
+            </div>
+          </div>
+        </article>
+
+        <!-- TOOL D: TOUCH-SLIDER "CBSE VISUAL MINI-LAB" -->
+        <article id="cbse-visual-lab" class="tool-panel lab-card glass-card" aria-labelledby="lab-heading">
+          <div class="tool-head">
+            <div>
+              <span class="section-eyebrow">60fps Interactive Simulator</span>
+              <h3 id="lab-heading" class="tool-title">CBSE Visual Mini-Lab</h3>
+              <p class="tool-sub">Slide to visualize Class 10 Concave Mirror rays &amp; Quadratic Parabola roots in real time.</p>
+            </div>
+            <span class="pool-pill">Interactive SVG + Canvas</span>
+          </div>
+
+          <div class="lab-tabs" role="tablist" aria-label="CBSE Visual Mini-Lab Modes">
+            <button
+              type="button"
+              id="tab-lab-mirror"
+              class="lab-tab is-active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-lab-mirror"
+            >
+              Concave Mirror Rays
+            </button>
+            <button
+              type="button"
+              id="tab-lab-parabola"
+              class="lab-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-lab-parabola"
+            >
+              Quadratic Parabola
+            </button>
+          </div>
+
+          <!-- Lab Tab 1: Concave Mirror Ray Simulator -->
+          <div id="panel-lab-mirror" class="lab-panel" role="tabpanel" aria-labelledby="tab-lab-mirror">
+            <div class="lab-visual-stage">
+              <svg id="mirror-lab-svg" class="mirror-lab-svg" viewBox="0 0 340 210" width="340" height="210" role="img" aria-label="Interactive Concave Mirror Ray Diagram"></svg>
+            </div>
+
+            <div class="lab-slider-block">
+              <div class="lab-slider-head">
+                <label for="mirror-pos-slider" class="field-label">Object Position</label>
+                <span id="mirror-pos-label" class="lab-val-chip">Beyond C (u &gt; 2f)</span>
+              </div>
+              <input type="range" id="mirror-pos-slider" class="lab-range-input" min="0" max="5" step="1" value="1">
+              <div class="mirror-steps-row" aria-label="Quick Mirror Positions">
+                <button type="button" class="mirror-step-pill" aria-pressed="false">∞</button>
+                <button type="button" class="mirror-step-pill is-active" aria-pressed="true">&gt; C</button>
+                <button type="button" class="mirror-step-pill" aria-pressed="false">At C</button>
+                <button type="button" class="mirror-step-pill" aria-pressed="false">C–F</button>
+                <button type="button" class="mirror-step-pill" aria-pressed="false">At F</button>
+                <button type="button" class="mirror-step-pill" aria-pressed="false">P–F</button>
+              </div>
+            </div>
+
+            <div class="mirror-result-grid" aria-live="polite">
+              <div class="mirror-res-item">
+                <span class="mirror-res-k">Image Position</span>
+                <strong id="mirror-res-pos" class="mirror-res-v">Between F and C</strong>
+              </div>
+              <div class="mirror-res-item">
+                <span class="mirror-res-k">Relative Size</span>
+                <strong id="mirror-res-size" class="mirror-res-v">Diminished</strong>
+              </div>
+              <div class="mirror-res-item mirror-res-full">
+                <span class="mirror-res-k">Image Nature</span>
+                <strong id="mirror-res-nature" class="mirror-res-v mirror-res-nature">Real &amp; Inverted</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lab Tab 2: Quadratic Parabola & Roots Visualizer -->
+          <div id="panel-lab-parabola" class="lab-panel" role="tabpanel" aria-labelledby="tab-lab-parabola" hidden>
+            <div class="lab-visual-stage">
+              <canvas id="parabola-canvas" class="parabola-canvas" width="320" height="210" aria-label="Interactive Quadratic Parabola Graph"></canvas>
+            </div>
+
+            <div class="para-readout-row" aria-live="polite">
+              <div id="para-eq-text" class="para-eq-text">y = x² − 2x − 3</div>
+              <div id="para-disc-text" class="para-disc-text">D = b² − 4ac = 16</div>
+              <span id="para-nature-pill" class="lab-nature-pill is-emerald">D &gt; 0 (2 Real &amp; Distinct Roots)</span>
+            </div>
+
+            <div class="para-sliders-grid">
+              <div class="lab-slider-block">
+                <div class="lab-slider-head">
+                  <label for="para-a-slider" class="field-label">Coefficient a (non-zero)</label>
+                  <span id="para-a-val" class="lab-val-chip">1</span>
+                </div>
+                <input type="range" id="para-a-slider" class="lab-range-input" min="0" max="5" step="1" value="3">
+              </div>
+
+              <div class="lab-slider-block">
+                <div class="lab-slider-head">
+                  <label for="para-b-slider" class="field-label">Coefficient b (−6 to 6)</label>
+                  <span id="para-b-val" class="lab-val-chip">-2</span>
+                </div>
+                <input type="range" id="para-b-slider" class="lab-range-input" min="-6" max="6" step="1" value="-2">
+              </div>
+
+              <div class="lab-slider-block">
+                <div class="lab-slider-head">
+                  <label for="para-c-slider" class="field-label">Constant c (−6 to 6)</label>
+                  <span id="para-c-val" class="lab-val-chip">-3</span>
+                </div>
+                <input type="range" id="para-c-slider" class="lab-range-input" min="-6" max="6" step="1" value="-3">
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- TOOL E: "BOARD COPY CHECKER" GAME (SPOT THE CBSE EXAM MISTAKE) -->
+        <article id="board-copy-checker" class="tool-panel checker-card glass-card" aria-labelledby="checker-heading">
+          <div class="tool-head">
+            <div>
+              <span class="section-eyebrow">Be the CBSE Examiner (+25 XP)</span>
+              <h3 id="checker-heading" class="tool-title">Board Copy Checker Game</h3>
+              <p class="tool-sub">One of the 4 solved steps below has a classic CBSE exam mistake—tap the wrong line to save marks!</p>
+            </div>
+            <span id="checker-caught-badge" class="pool-pill pool-pill-gold">Caught: 0</span>
+          </div>
+
+          <div class="checker-sheet">
+            <div class="checker-sheet-meta">
+              <span id="checker-topic-tag" class="checker-topic-pill">Class 10 Light</span>
+              <span class="checker-xp-chip">+25 XP on Catch</span>
+            </div>
+            <p id="checker-question-prompt" class="checker-prompt"></p>
+            <div id="checker-steps-list" class="checker-steps-list"></div>
+          </div>
+
+          <div id="checker-feedback-box" class="checker-feedback-box" hidden aria-live="polite">
+            <strong id="checker-feedback-title" class="checker-feedback-title"></strong>
+            <p id="checker-feedback-text" class="checker-feedback-text"></p>
+          </div>
+
+          <button type="button" id="checker-next-btn" class="secondary-btn checker-next-btn">
+            Next Copy to Check →
+          </button>
+        </article>
+
+        <!-- TOOL F: 1-TAP CHAPTER NOTES & SAMPLE PAPER WHATSAPP VAULT -->
+        <article id="notes-whatsapp-vault" class="tool-panel notes-card glass-card" aria-labelledby="notes-heading">
+          <div class="tool-head">
+            <div>
+              <span class="section-eyebrow">Free CBSE Study Material</span>
+              <h3 id="notes-heading" class="tool-title">1-Tap Chapter Notes &amp; PYQ Vault</h3>
+              <p class="tool-sub">Select your CBSE Class, Chapter &amp; Resource below to request free PDFs from Pankaj Sir on WhatsApp.</p>
+            </div>
+            <span class="pool-pill">Classes 6–10 CBSE</span>
+          </div>
+
+          <div class="quiz-controls">
+            <div class="field-grid-2">
+              <div class="field-group">
+                <label for="notes-class" class="field-label">1. Select Class</label>
+                <select id="notes-class" class="field-select">
+                  <option value="6">Class 6</option>
+                  <option value="7">Class 7</option>
+                  <option value="8">Class 8</option>
+                  <option value="9">Class 9</option>
+                  <option value="10" selected>Class 10</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="notes-subject" class="field-label">2. Select Subject</label>
+                <select id="notes-subject" class="field-select">
+                  <option value="maths">Mathematics</option>
+                  <option value="science">Science</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="notes-chapter" class="field-label">3. Select Chapter (NCERT)</label>
+              <select id="notes-chapter" class="field-select"></select>
+            </div>
+
+            <div class="field-group">
+              <label for="notes-material" class="field-label">4. Material Type</label>
+              <select id="notes-material" class="field-select">
+                <option value="Chapter Revision Notes" selected>Chapter Revision Notes</option>
+                <option value="Important CBSE PYQs">Important CBSE PYQs</option>
+                <option value="CBSE Sample Paper">CBSE Sample Paper</option>
+              </select>
+            </div>
+
+            <div id="notes-preview-tag" class="notes-preview-pill">Ready: Class 10 Mathematics • Chapter Revision Notes</div>
+
+            <a
+              id="notes-wa-btn"
+              href="https://wa.me/919934234400"
+              class="primary-btn wa-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get Free Notes on WhatsApp
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- NEW SECTION: CBSE TOPPER ANSWER-WRITING HACKS (COMMON MISTAKE VS. 95+ METHOD) -->
+    <section id="topper-hacks" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">CBSE Board Strategy · Classes 6–10</span>
+          <h2 class="section-title">CBSE Topper Answer-Writing Hacks</h2>
+          <p class="section-desc">Common Mistake (Marks Lost) vs. 95+ Method (Full Marks) for CBSE Maths &amp; Science.</p>
+          <span class="hacks-swipe-hint" aria-hidden="true">← Swipe cards horizontally →</span>
+        </div>
+
+        <div class="hacks-carousel" aria-label="CBSE Topper Answer-Writing Hacks">
+          <article class="hack-card glass-card">
+            <div class="hack-card-head">
+              <span class="hack-pill hack-pill-cyan">Physics Numericals</span>
+              <h3 class="hack-title">Physics Numericals (Light &amp; Electricity)</h3>
+            </div>
+            <div class="hack-compare-box hack-mistake-box">
+              <span class="hack-label hack-label-mistake">Common Mistake ❌</span>
+              <p class="hack-text">Writing only the final number without formula or SI unit (<strong>-1 mark</strong> lost).</p>
+            </div>
+            <div class="hack-compare-box hack-method-box">
+              <span class="hack-label hack-label-method">95+ Topper Hack ✅</span>
+              <p class="hack-text">Always follow <strong>G-F-S-U</strong> (<em>Given → Formula → Substitution with Sign Convention → Final Answer boxed with SI Unit</em>).</p>
+            </div>
+          </article>
+
+          <article class="hack-card glass-card">
+            <div class="hack-card-head">
+              <span class="hack-pill hack-pill-gold">CBSE Mathematics</span>
+              <h3 class="hack-title">CBSE Maths Step-Marking</h3>
+            </div>
+            <div class="hack-compare-box hack-mistake-box">
+              <span class="hack-label hack-label-mistake">Common Mistake ❌</span>
+              <p class="hack-text">Skipping intermediate steps in Trigonometry proofs or Quadratic word problems.</p>
+            </div>
+            <div class="hack-compare-box hack-method-box">
+              <span class="hack-label hack-label-method">95+ Topper Hack ✅</span>
+              <p class="hack-text">Write every theorem/identity reason in brackets (<code>[∵ sin²θ + cos²θ = 1]</code>) and draw a clean pencil diagram—CBSE awards up to <strong>70% marks</strong> for correct steps even if final calculation slips.</p>
+            </div>
+          </article>
+
+          <article class="hack-card glass-card">
+            <div class="hack-card-head">
+              <span class="hack-pill hack-pill-cyan">Science Diagrams</span>
+              <h3 class="hack-title">Science Ray &amp; Circuit Diagrams</h3>
+            </div>
+            <div class="hack-compare-box hack-mistake-box">
+              <span class="hack-label hack-label-mistake">Common Mistake ❌</span>
+              <p class="hack-text">Drawing freehand rays without directional arrows (<code>→</code>) or battery polarity (<code>+ / -</code>).</p>
+            </div>
+            <div class="hack-compare-box hack-method-box">
+              <span class="hack-label hack-label-method">95+ Topper Hack ✅</span>
+              <p class="hack-text">Use a sharp pencil, mark incident/reflected ray arrows clearly, and label Focal Length (<code>f</code>) and Pole (<code>P</code>).</p>
+            </div>
+          </article>
+
+          <article class="hack-card glass-card">
+            <div class="hack-card-head">
+              <span class="hack-pill hack-pill-gold">Chemistry</span>
+              <h3 class="hack-title">Chemistry Equations &amp; Observations</h3>
+            </div>
+            <div class="hack-compare-box hack-mistake-box">
+              <span class="hack-label hack-label-mistake">Common Mistake ❌</span>
+              <p class="hack-text">Writing unbalanced equations or missing precipitate/color change states.</p>
+            </div>
+            <div class="hack-compare-box hack-method-box">
+              <span class="hack-label hack-label-method">95+ Topper Hack ✅</span>
+              <p class="hack-text">Balance atoms first and write physical states <code>(s), (l), (g), (aq)</code> plus color changes (e.g., <em>White ppt of BaSO₄</em>) to lock full 3/5 marks.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. VERIFIED GOOGLE REVIEWS SHOWCASE (5 SWIPEABLE CARDS WITH PHOTOS) -->
+    <section id="reviews" class="section-block">
+      <div class="container">
+        <div class="reviews-header-card glass-card">
+          <div class="reviews-brand-row">
+            <div class="google-g-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 01-2.39 3.62v3.01h3.87c2.26-2.08 3.56-5.15 3.56-8.66z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.87-3.01c-1.07.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.1A12 12 0 0012 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.27A7.2 7.2 0 014.89 12c0-.79.14-1.56.38-2.27V6.63H1.27A12 12 0 000 12c0 1.94.46 3.77 1.27 5.37l4-3.1z"/>
+                <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.95 1.19 15.23 0 12 0 7.31 0 3.25 2.69 1.27 6.63l4 3.1c.95-2.85 3.6-4.96 6.73-4.96z"/>
+              </svg>
+            </div>
+            <a
+              id="reviews-header-badge"
+              href="https://www.google.com/search?q=RANKERS+TUTORIALS+South+Gaushala+Rd+P%26T+Colony+Jagdishpuri+Muzaffarpur+Bihar+842001"
+              class="reviews-rating-meta reviews-rating-badge-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="5.0 stars out of 5 across 68+ Verified Google Reviews — view on Google"
+            >
+              <div class="reviews-score-line">
+                <span class="reviews-badge-main" data-google-review-badge>5.0 ★★★★★ (68+ Verified Google Reviews)</span>
+              </div>
+              <span class="reviews-verified-tag">Tap to view verified Google reviews</span>
+            </a>
+            <div class="brand-logo-ring brand-logo-ring-sm">
+              <img
+                src="./rankers-logo.png"
+                data-fallbacks="./rankers-logo.jpg"
+                alt="RANKERS TUTORIALS"
+                width="34"
+                height="34"
+                class="brand-logo-img fallback-img"
+              >
+              <span class="brand-logo-fallback" aria-hidden="true">R</span>
+            </div>
+          </div>
+          <p class="reviews-location-line">RANKERS TUTORIALS — South, Gaushala Rd, P&amp;T Colony, Jagdishpuri, Muzaffarpur, Bihar 842001</p>
+          <div class="reviews-live-row">
+            <a
+              id="google-live-count-link"
+              href="https://www.google.com/search?q=RANKERS+TUTORIALS+South+Gaushala+Rd+P%26T+Colony+Jagdishpuri+Muzaffarpur+Bihar+842001"
+              class="live-google-link"
+              data-google-live-link
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Check Live Count on Google ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Horizontal Swipeable Carousel -->
+        <div id="reviews-carousel" class="reviews-carousel" aria-label="Student and Parent Google Reviews"></div>
+
+        <div class="reviews-footer-cta">
+          <a
+            id="google-reviews-link"
+            href="https://www.google.com/search?q=RANKERS+TUTORIALS+South+Gaushala+Rd+P%26T+Colony+Jagdishpuri+Muzaffarpur+Bihar+842001"
+            class="secondary-btn google-rate-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Rate Us on Google →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION D: FREQUENTLY ASKED QUESTIONS (PARENTS & STUDENTS) -->
+    <section id="faq-section" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Parent Guide</span>
+          <h2 class="section-title">Frequently Asked Questions (Parents &amp; Students)</h2>
+          <p class="section-desc">Clear answers about batches, fees, doubt classes, and parent updates at P&amp;T Colony, Muzaffarpur.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-1">
+              <span class="faq-question">Do you offer a Free Demo Class before admission?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-panel-1" class="faq-panel" hidden>
+              <p class="faq-answer">Yes, 2-day free demo classes at PNT Colony, Muzaffarpur—so students and parents can experience our visual Maths &amp; Science teaching firsthand before enrolling.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2">
+              <span class="faq-question">Is Rankers Tutorials exclusively for CBSE students (Classes 6–10)?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-panel-2" class="faq-panel" hidden>
+              <p class="faq-answer">Yes, Rankers Tutorials is a dedicated CBSE Coaching Institute for Classes 6–10 (Maths &amp; Science). Every batch focuses 100% on NCERT textbooks, NCERT Exemplar HOTS, and the latest CBSE Board exam pattern.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3">
+              <span class="faq-question">What is the monthly fee structure?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-panel-3" class="faq-panel" hidden>
+              <p class="faq-answer">Class 6: ₹1,000/month per subject (₹2,000/month for Both Maths + Science); Class 7 &amp; Class 8: ₹1,500/month per subject (₹3,000/month for Both Maths + Science); Class 9 &amp; Class 10: ₹2,000/month per subject (₹4,000/month for Both Maths + Science). Personal 1-on-1 tuition is also available.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4">
+              <span class="faq-question">How do weak students get extra help?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-panel-4" class="faq-panel" hidden>
+              <p class="faq-answer">Dedicated doubt-clearing slots and step-by-step foundation revision before moving to advanced numericals, ensuring every student builds speed and confidence.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-5">
+              <span class="faq-question">How are parents updated about their child's progress?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-panel-5" class="faq-panel" hidden>
+              <p class="faq-answer">Weekly Sunday test scores and monthly attendance/performance updates are shared directly with parents after answer-sheet evaluation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. COACHING LOCATION & GRAND "AETHERBYTE STUDIOS" AGENCY SHOWCASE -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <!-- Coaching Contact Bar -->
+      <div class="contact-bar glass-card">
+        <div class="contact-bar-brand">
+          <div class="brand-logo-ring">
+            <img
+              src="./rankers-logo.png"
+              data-fallbacks="./rankers-logo.jpg"
+              alt="RANKERS TUTORIALS Logo"
+              width="38"
+              height="38"
+              class="brand-logo-img fallback-img"
+            >
+            <span class="brand-logo-fallback" aria-hidden="true">R</span>
+          </div>
+          <div>
+            <h3 class="contact-bar-title">RANKERS TUTORIALS</h3>
+            <p class="contact-bar-addr">South, Gaushala Rd, P&amp;T Colony, Jagdishpuri, Muzaffarpur, Bihar 842001</p>
+            <p class="contact-bar-phone">Phone / WhatsApp: <a href="tel:+919934234400">+91 99342 34400</a></p>
+          </div>
+        </div>
+        <div class="contact-bar-actions">
+          <a id="direct-call-btn" href="tel:+919934234400" class="call-now-btn">
+            Call Now
+          </a>
+          <a id="direct-wa-btn" href="https://wa.me/919934234400" class="primary-btn contact-btn wa-chat-btn" target="_blank" rel="noopener noreferrer">
+            WhatsApp Chat
+          </a>
+          <a
+            id="get-directions-btn"
+            href="https://www.google.com/maps/search/?api=1&query=RANKERS+TUTORIALS+South+Gaushala+Rd+P%26T+Colony+Jagdishpuri+Muzaffarpur+Bihar+842001"
+            class="secondary-btn contact-btn directions-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get Directions →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRAND 3D SCROLL FINALE: "AETHERBYTE STUDIOS" CYBER-SHOWCASE (210VH STICKY) -->
+    <section id="aetherbyte-3d-stage" class="ab-3d-stage" aria-label="Developed by AetherByte Studios — Interactive 3D Showcase">
+      <div id="aetherbyte-3d-sticky" class="ab-sticky">
+        <div class="hero-progress-track ab-progress-track" aria-hidden="true">
+          <div id="aetherbyte-3d-progress-bar" class="hero-progress-bar ab-progress-bar"></div>
+        </div>
+
+        <canvas
+          id="aetherbyte-3d-canvas"
+          style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; pointer-events: none;"
+          aria-hidden="true"
+        ></canvas>
+
+        <img
+          id="ab-3d-logo-img"
+          src="./aetherbyte-logo.png"
+          alt="AetherByte Studios Logo"
+          width="96"
+          height="96"
+          class="ab-center-logo"
+        >
+
+        <div class="ab-hud-shell">
+          <div class="ab-hud-card">
+            <span class="ab-crafted-tag">CRAFTED BY</span>
+            <h2 class="ab-title">AETHERBYTE STUDIOS</h2>
+            <p class="ab-tagline">
+              Want a High-Speed 3D Website or App Like This? We build cinematic web platforms, mobile apps &amp; brand identities.
+            </p>
+
+            <div class="ab-pills">
+              <span class="ab-pill">3D Scroll Websites</span>
+              <span class="ab-pill">Android &amp; Web Apps</span>
+              <span class="ab-pill">Brand UI/UX</span>
+            </div>
+
+            <div class="ab-contact-stack">
+              <a
+                href="https://instagram.com/aetherbyte.studios"
+                class="ab-contact-chip"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="ab-chip-label">Instagram</span>
+                <span class="ab-chip-val">@aetherbyte.studios</span>
+              </a>
+
+              <div class="ab-email-row">
+                <a href="mailto:official.aetherbyte@gmail.com" class="ab-contact-chip ab-email-link">
+                  <span class="ab-chip-label">Email</span>
+                  <span class="ab-chip-val">official.aetherbyte@gmail.com</span>
+                </a>
+                <button type="button" id="copy-ab-email-btn" class="ab-copy-btn">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <button type="button" id="open-partner-modal-btn" class="ab-cta-btn">
+              Partner With Us / Start Your Project →
+            </button>
+
+            <p class="footer-legal">© <span id="footer-year"></span> RANKERS TUTORIALS · Muzaffarpur · Powered by AetherByte Studios</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden></div>
+
+  <!-- MOBILE-SAFE "PARTNER WITH US" MODAL -->
+  <div
+    id="partner-modal"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="partner-modal-title"
+    hidden
+  >
+    <div class="modal-box" id="partner-modal-box">
+      <div class="modal-sticky-header">
+        <span id="partner-modal-title" class="modal-brand-title">AETHERBYTE STUDIOS</span>
+        <button
+          type="button"
+          id="close-partner-modal-btn"
+          class="modal-close-btn"
+          aria-label="Close modal"
+        >
+          ×
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-intro">
+          Ready to launch a blazing-fast website, mobile app, or interactive motion experience? Share your vision below.
+        </p>
+
+        <form id="partner-form" class="partner-form" novalidate>
+          <div class="field-group">
+            <label for="partner-name" class="field-label">Your Name</label>
+            <input type="text" id="partner-name" class="field-input ab-input" placeholder="e.g., Rahul Kumar" required>
+          </div>
+
+          <div class="field-group">
+            <label for="partner-org" class="field-label">Business / Brand Name</label>
+            <input type="text" id="partner-org" class="field-input ab-input" placeholder="e.g., Coaching Institute / Startup">
+          </div>
+
+          <div class="field-group">
+            <label for="partner-type" class="field-label">What would you like to build?</label>
+            <select id="partner-type" class="field-select ab-input">
+              <option value="High-Speed Website">High-Speed Website</option>
+              <option value="Mobile App">Mobile App</option>
+              <option value="3D & Motion UI Experience">3D &amp; Motion UI Experience</option>
+              <option value="Custom Digital Product">Custom Digital Product</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="partner-brief" class="field-label">Project Brief</label>
+            <textarea
+              id="partner-brief"
+              rows="3"
+              class="field-textarea ab-input"
+              placeholder="Tell us your goals, timeline, or phone/WhatsApp number..."
+              required
+            ></textarea>
+          </div>
+
+          <span id="partner-form-error" class="field-error" role="alert" aria-live="polite"></span>
+
+          <button type="submit" class="ab-cta-btn modal-submit-btn">
+            Send Project Inquiry →
+          </button>
+        </form>
+
+        <div id="partner-success" class="partner-success" hidden>
+          <div class="partner-success-icon" aria-hidden="true">✓</div>
+          <h3 class="partner-success-title">Inquiry Ready!</h3>
+          <p class="partner-success-text">
+            Your email client has been prepared for <strong>official.aetherbyte@gmail.com</strong>. You can also copy your inquiry summary or DM us on Instagram <strong>@aetherbyte.studios</strong>.
+          </p>
+          <button type="button" id="partner-reset-btn" class="secondary-btn">Send Another Inquiry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular Offline-Compatible Data, Procedural Engine & Self-Contained 3D App Scripts -->
+  <script src="./data-quiz-6-8.js" defer></script>
+  <script src="./data-quiz-9-10.js" defer></script>
+  <script src="./data-formulas.js" defer></script>
+  <script src="./quiz-generator.js" defer></script>
+  <script src="./hero-3d.js" defer></script>
+  <script src="./script.js" defer></script>
+  <script src="./labs.js" defer></script>
+</body>
+</html>
